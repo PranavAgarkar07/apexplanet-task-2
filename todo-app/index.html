@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List &mdash; Task 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="todo.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="../index.html" class="header-name header-back"><i class="fa-solid fa-arrow-left"></i> ApexPlanet Internship</a>
+      <span class="header-desc">Task 2 &middot; To-Do List</span>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <i class="fa-solid fa-moon"></i>
+    </button>
+  </header>
+
+  <div class="page page-narrow">
+
+    <header class="hero">
+      <h1 class="hero-title">To-Do List</h1>
+      <p class="hero-sub">Add tasks, mark them done, edit them inline, delete with undo. Double-click a task to rename it.</p>
+    </header>
+
+    <section class="todo-shell">
+
+      <form class="todo-form" id="todoForm">
+        <div class="todo-form-row">
+          <input class="todo-input" type="text" id="todoInput" placeholder="What needs doing?" maxlength="120" required autocomplete="off">
+          <span class="todo-count" id="charCount"></span>
+        </div>
+        <button type="submit" class="todo-add" id="addBtn" disabled><i class="fa-solid fa-plus"></i> Add</button>
+      </form>
+
+      <div class="todo-toolbar">
+        <div class="todo-filters" role="tablist">
+          <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">All <span class="count" data-count="all">0</span></button>
+          <button class="filter" data-filter="active" role="tab" aria-selected="false">Active <span class="count" data-count="active">0</span></button>
+          <button class="filter" data-filter="done" role="tab" aria-selected="false">Done <span class="count" data-count="done">0</span></button>
+        </div>
+        <button class="clear-done" id="clearDone">Clear completed</button>
+      </div>
+
+      <ul class="todo-list" id="todoList"></ul>
+
+      <p class="todo-empty" id="todoEmpty">
+        <i class="fa-solid fa-clipboard-list"></i>
+        <span>No tasks yet. Add one above.</span>
+      </p>
+
+    </section>
+
+  </div>
+
+  <div class="toast" id="toast">
+    <span class="toast-text" id="toastText"><i class="fa-solid fa-circle-info"></i><span id="toastMessage">Task deleted.</span></span>
+    <button class="toast-action" id="toastAction">Undo</button>
+  </div>
+
+  <footer class="footer">
+    <span>Built for ApexPlanet Internship &middot; Task 2</span>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script src="todo.js"></script>
+</body>
+</html>

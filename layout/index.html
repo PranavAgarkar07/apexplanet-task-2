@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Layout &mdash; Task 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="../index.html" class="header-name header-back"><i class="fa-solid fa-arrow-left"></i> ApexPlanet Internship</a>
+      <span class="header-desc">Task 2 &middot; Responsive Layout</span>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <i class="fa-solid fa-moon"></i>
+    </button>
+  </header>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#"><i class="fa-solid fa-cube"></i> Studio</a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#flexbox" class="nav-link">Flexbox</a></li>
+        <li><a href="#grid" class="nav-link">CSS Grid</a></li>
+        <li><a href="#combined" class="nav-link">Combined</a></li>
+        <li><a href="#responsive" class="nav-link">Responsive</a></li>
+      </ul>
+      <button class="nav-burger" id="navBurger" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <section class="hero-section" id="hero">
+    <h1 class="hero-heading">Flexbox nav. Grid content. Media queries for the rest.</h1>
+    <p class="hero-body">Resize the window. The navigation collapses, the grid reflows, the type scales.</p>
+  </section>
+
+  <main class="content">
+
+    <section class="block" id="flexbox">
+      <header class="block-header">
+        <span class="layout-badge flexbox">Flexbox</span>
+        <h2 class="block-title">Navigation bar</h2>
+        <p class="block-lead">The nav above uses <code>display: flex</code> with <code>justify-content: space-between</code>. On mobile, the menu collapses behind a burger toggle.</p>
+      </header>
+      <div class="flex-demo">
+        <span class="flex-item">Home</span>
+        <span class="flex-item">About</span>
+        <span class="flex-item">Services</span>
+        <span class="flex-item">Portfolio</span>
+        <span class="flex-item">Blog</span>
+        <span class="flex-item">Careers</span>
+        <span class="flex-item">Contact</span>
+      </div>
+    </section>
+
+    <section class="block" id="grid">
+      <header class="block-header">
+        <span class="layout-badge grid">CSS Grid</span>
+        <h2 class="block-title">Gallery grid</h2>
+        <p class="block-lead">A 3-column CSS Grid that collapses to 2 columns on tablet and 1 column on mobile. Resize to see the reflow.</p>
+      </header>
+      <div class="grid-3">
+        <div class="gallery-item"><span class="gallery-num">01</span><p>Product shot</p></div>
+        <div class="gallery-item"><span class="gallery-num">02</span><p>Team photo</p></div>
+        <div class="gallery-item"><span class="gallery-num">03</span><p>Office space</p></div>
+        <div class="gallery-item"><span class="gallery-num">04</span><p>Event recap</p></div>
+        <div class="gallery-item"><span class="gallery-num">05</span><p>Client work</p></div>
+        <div class="gallery-item"><span class="gallery-num">06</span><p>Behind scenes</p></div>
+        <div class="gallery-item"><span class="gallery-num">07</span><p>Prototype</p></div>
+        <div class="gallery-item"><span class="gallery-num">08</span><p>Launch day</p></div>
+        <div class="gallery-item"><span class="gallery-num">09</span><p>Review</p></div>
+      </div>
+    </section>
+
+    <section class="block" id="combined">
+      <header class="block-header">
+        <span class="layout-badge flexbox">Flexbox</span>
+        <span class="layout-badge grid">CSS Grid</span>
+        <h2 class="block-title">Cards inside grid</h2>
+        <p class="block-lead">A 2-column CSS Grid where each card uses Flexbox to align its content vertically.</p>
+      </header>
+      <div class="grid-2">
+        <div class="card-stack">
+          <span class="card-stack-icon"><i class="fa-solid fa-bolt"></i></span>
+          <h3>Fast</h3>
+          <p>Built with lean CSS, no framework overhead. Every millisecond counts.</p>
+          <span class="card-stack-tag">speed</span>
+        </div>
+        <div class="card-stack">
+          <span class="card-stack-icon"><i class="fa-solid fa-shield"></i></span>
+          <h3>Reliable</h3>
+          <p>Tested across Chrome, Firefox, Safari. Consistent rendering everywhere.</p>
+          <span class="card-stack-tag">trust</span>
+        </div>
+        <div class="card-stack">
+          <span class="card-stack-icon"><i class="fa-solid fa-palette"></i></span>
+          <h3>Customisable</h3>
+          <p>CSS variables drive the theming. Dark mode is one attribute swap away.</p>
+          <span class="card-stack-tag">theme</span>
+        </div>
+        <div class="card-stack">
+          <span class="card-stack-icon"><i class="fa-solid fa-mobile-button"></i></span>
+          <h3>Responsive</h3>
+          <p>Three breakpoints. Every layout adapts. No horizontal scroll on phones.</p>
+          <span class="card-stack-tag">mobile</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="responsive">
+      <header class="block-header">
+        <span class="layout-badge grid">CSS Grid</span>
+        <h2 class="block-title">Mixed-size grid</h2>
+        <p class="block-lead">Items span different column widths (2fr, 1fr, full-width). Demonstrates grid's ability to handle varied sizes.</p>
+      </header>
+      <div class="grid-mixed">
+        <div class="mix-item mix-wide"><p>Featured (spans 2 columns)</p></div>
+        <div class="mix-item"><p>Side</p></div>
+        <div class="mix-item"><p>Side</p></div>
+        <div class="mix-item mix-full"><p>Full-width banner (spans all columns)</p></div>
+        <div class="mix-item"><p>Quarter</p></div>
+        <div class="mix-item"><p>Quarter</p></div>
+        <div class="mix-item"><p>Quarter</p></div>
+        <div class="mix-item"><p>Quarter</p></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>Built for ApexPlanet Internship &middot; Task 2</span>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script src="layout.js"></script>
+</body>
+</html>

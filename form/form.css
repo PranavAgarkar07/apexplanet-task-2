@@ -1,0 +1,178 @@
+/* --- FORM SHELL --- */
+
+.page-narrow {
+  max-width: 720px;
+}
+
+.form-shell {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  padding: 32px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: 0.16px;
+}
+
+.req {
+  color: var(--danger);
+  margin-left: 2px;
+}
+
+.form-input {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background-color: var(--bg-elevated);
+  border: none;
+  border-bottom: 1px solid var(--border-strong);
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  border-radius: 0;
+}
+
+.form-input::placeholder {
+  color: var(--text-helper);
+}
+
+.form-input:hover {
+  background-color: var(--bg-subtle);
+}
+
+.form-input:focus {
+  border-color: var(--primary);
+  background-color: var(--bg-elevated);
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.form-input.is-invalid {
+  outline-color: var(--danger);
+  border-color: var(--danger);
+}
+
+.form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23525252' d='M8 11L3 6h10z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px;
+  padding-right: 36px;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+  border: 1px solid var(--border-strong);
+}
+
+.form-textarea:focus {
+  border-color: var(--primary);
+}
+
+.form-error {
+  font-size: 12px;
+  color: var(--danger);
+  min-height: 16px;
+  display: none;
+}
+
+.form-row.is-invalid .form-error {
+  display: block;
+}
+
+.form-actions {
+  flex-direction: row;
+  gap: 12px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+/* --- BUTTONS --- */
+
+.btn {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.16px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  border-radius: 0;
+  min-height: 40px;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--primary-text);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.btn-ghost:hover {
+  background-color: var(--bg-subtle);
+}
+
+/* --- SUCCESS --- */
+
+.form-success {
+  font-size: 14px;
+  color: var(--success);
+  background-color: var(--bg-subtle);
+  padding: 12px 16px;
+  border-left: 3px solid var(--success);
+  display: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.form-success.is-visible {
+  display: flex;
+}
+
+.form-success i {
+  font-size: 16px;
+}
+
+/* --- RESPONSIVE --- */
+
+@media (max-width: 672px) {
+  .form-shell {
+    padding: 20px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}

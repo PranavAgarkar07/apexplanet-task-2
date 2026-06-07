@@ -1,0 +1,506 @@
+.page-narrow {
+  max-width: 720px;
+}
+
+.todo-shell {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  padding: 28px;
+  position: relative;
+}
+
+/* --- FORM --- */
+
+.todo-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+
+.todo-form-row {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.todo-input {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background-color: var(--bg);
+  border: 1px solid var(--border-strong);
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.todo-input::placeholder {
+  color: var(--text-helper);
+}
+
+.todo-input:hover {
+  background-color: var(--bg-elevated);
+  border-color: var(--text-helper);
+}
+
+.todo-input:focus {
+  border-color: var(--primary);
+  background-color: var(--bg-elevated);
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.todo-count {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--text-helper);
+  text-align: right;
+  margin-top: 4px;
+  min-height: 16px;
+  transition: color 0.15s ease;
+}
+
+.todo-count.is-near {
+  color: var(--warning);
+  font-weight: 500;
+}
+
+/* --- ADD BUTTON --- */
+
+.todo-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.16px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  border-radius: 0;
+  min-height: 41px;
+  background-color: var(--primary);
+  color: var(--primary-text);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+  white-space: nowrap;
+  position: relative;
+}
+
+.todo-add:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+  box-shadow: 0 1px 4px var(--primary-shadow);
+}
+
+.todo-add:focus-visible:not(:disabled) {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg-elevated), 0 0 0 4px var(--primary);
+}
+
+.todo-add:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.todo-add:disabled {
+  background-color: var(--bg-subtle);
+  color: var(--text-helper);
+  border-color: var(--border);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.todo-add.is-loading {
+  pointer-events: none;
+}
+
+.todo-add.is-success {
+  background-color: var(--success);
+  color: var(--primary-text);
+  border-color: var(--success);
+  pointer-events: none;
+  animation: successPulse 0.4s ease;
+}
+
+@keyframes successPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+/* --- TOOLBAR --- */
+
+.todo-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 4px;
+}
+
+.todo-filters {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.filter {
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 10px 14px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.filter:hover {
+  color: var(--text);
+  background-color: var(--bg-subtle);
+}
+
+.filter.is-active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  font-weight: 500;
+}
+
+.count {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  padding: 1px 6px;
+  min-width: 22px;
+  text-align: center;
+  font-weight: 400;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.filter.is-active .count {
+  background-color: var(--primary);
+  color: var(--primary-text);
+  font-weight: 500;
+}
+
+.clear-done {
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text-helper);
+  cursor: pointer;
+  padding: 6px 8px;
+  transition: color 0.15s ease;
+}
+
+.clear-done:hover {
+  color: var(--danger);
+}
+
+/* --- LIST --- */
+
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 8px 14px 4px;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.15s ease, opacity 0.25s ease, transform 0.25s ease;
+  animation: slideIn 0.25s ease both;
+}
+
+.todo-item:last-child {
+  border-bottom: none;
+}
+
+.todo-item:hover {
+  background-color: var(--bg-subtle);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- CHECKBOX --- */
+
+.todo-check {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-strong);
+  background-color: var(--bg-elevated);
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.todo-check:hover {
+  border-color: var(--primary);
+}
+
+.todo-check:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.todo-check:checked::after {
+  content: '\f00c';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  color: var(--primary-text);
+  font-size: 12px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* --- TEXT & METADATA --- */
+
+.todo-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-text {
+  font-size: 14px;
+  color: var(--text);
+  word-break: break-word;
+  display: block;
+  cursor: text;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  border-radius: 0;
+  transition: background-color 0.15s ease;
+}
+
+.todo-text:hover {
+  background-color: var(--bg-subtle);
+}
+
+.todo-text.is-editing {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--primary);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  width: 100%;
+  padding: 3px 5px;
+  margin: -3px -5px;
+  display: block;
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.todo-item.is-done .todo-text {
+  text-decoration: line-through;
+  color: var(--text-helper);
+}
+
+.todo-time {
+  font-size: 11px;
+  color: var(--text-helper);
+  margin-top: 3px;
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* --- STAR (PRIORITY) --- */
+
+.todo-star {
+  background: transparent;
+  border: none;
+  color: var(--text-helper);
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.todo-star:hover {
+  color: var(--warning);
+  transform: scale(1.1);
+}
+
+.todo-star.is-priority {
+  color: var(--warning);
+}
+
+/* --- DELETE --- */
+
+.todo-delete {
+  background: transparent;
+  border: none;
+  color: var(--text-helper);
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.todo-delete:hover {
+  color: var(--danger);
+  background-color: var(--danger-soft);
+}
+
+/* --- EMPTY --- */
+
+.todo-empty {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-helper);
+  padding: 48px 16px;
+  display: none;
+  line-height: 1.6;
+}
+
+.todo-empty.is-visible {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.todo-empty i {
+  font-size: 32px;
+  color: var(--border-strong);
+  margin-bottom: 4px;
+}
+
+/* --- TOAST --- */
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--toast-bg);
+  color: var(--toast-text);
+  padding: 12px 20px;
+  display: none;
+  align-items: center;
+  gap: 16px;
+  z-index: 200;
+  min-width: 300px;
+  max-width: 480px;
+  font-size: 14px;
+  border: 1px solid var(--border);
+}
+
+.toast.is-visible {
+  display: flex;
+  animation: toastIn 0.25s ease;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(12px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.toast-text {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toast-text i {
+  color: var(--primary);
+}
+
+.toast-action {
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--toast-action);
+  cursor: pointer;
+  padding: 4px 8px;
+  letter-spacing: 0.16px;
+  transition: opacity 0.15s ease;
+}
+
+.toast-action:hover {
+  text-decoration: underline;
+  opacity: 0.8;
+}
+
+/* --- RESPONSIVE --- */
+
+@media (max-width: 672px) {
+  .todo-shell {
+    padding: 20px;
+  }
+
+  .todo-form {
+    flex-direction: column;
+  }
+
+  .todo-add {
+    width: 100%;
+  }
+
+  .toast {
+    left: 16px;
+    right: 16px;
+    transform: none;
+    min-width: 0;
+    max-width: none;
+  }
+
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .todo-star {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .todo-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .todo-filters {
+    justify-content: space-between;
+  }
+
+  .filter {
+    flex: 1;
+    justify-content: center;
+  }
+}
